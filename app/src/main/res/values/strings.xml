@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RH Connect</string>
+    <string name="app_tagline">Seu portal corporativo</string>
+
+    <!-- Login -->
+    <string name="login_title">Bem-vindo</string>
+    <string name="login_subtitle">Acesse sua conta corporativa</string>
+    <string name="login_cpf_label">CPF</string>
+    <string name="login_cpf_placeholder">000.000.000-00</string>
+    <string name="login_birth_label">Data de Nascimento</string>
+    <string name="login_birth_placeholder">DD/MM/AAAA</string>
+    <string name="login_remember">Lembrar acesso</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_loading">Autenticando…</string>
+    <string name="login_error_cpf">CPF inválido</string>
+    <string name="login_error_birth">Data de nascimento inválida</string>
+    <string name="login_error_credentials">CPF ou data de nascimento incorretos</string>
+    <string name="login_forgot">Esqueceu seus dados? Contate o RH</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Início</string>
+    <string name="nav_apps">Aplicativos</string>
+    <string name="nav_jobs">Vagas</string>
+    <string name="nav_profile">Perfil</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Feed Corporativo</string>
+    <string name="feed_stories">Destaques</string>
+    <string name="feed_likes">Curtidas</string>
+    <string name="feed_comments">Comentários</string>
+    <string name="feed_share">Compartilhar</string>
+    <string name="feed_favorite">Favoritar</string>
+    <string name="feed_read_more">Leia mais</string>
+    <string name="feed_empty">Nenhuma publicação ainda</string>
+    <string name="feed_pull_refresh">Puxe para atualizar</string>
+
+    <!-- Apps Hub -->
+    <string name="apps_title">Aplicativos</string>
+    <string name="apps_search">Buscar aplicativo…</string>
+    <string name="apps_all">Todos</string>
+    <string name="apps_recent">Recentes</string>
+    <string name="apps_favorites">Favoritos</string>
+    <string name="apps_coming_soon">Em breve</string>
+
+    <!-- Jobs -->
+    <string name="jobs_title">Vagas Internas</string>
+    <string name="jobs_search">Buscar vagas…</string>
+    <string name="jobs_apply">Candidatar-se</string>
+    <string name="jobs_applied">Candidatura enviada</string>
+    <string name="jobs_details">Ver detalhes</string>
+    <string name="jobs_match">Compatibilidade</string>
+    <string name="jobs_filter">Filtros</string>
+    <string name="jobs_empty">Nenhuma vaga disponível no momento</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Meu Perfil</string>
+    <string name="profile_edit">Editar Perfil</string>
+    <string name="profile_save">Salvar</string>
+    <string name="profile_change_photo">Alterar foto</string>
+    <string name="profile_name">Nome preferido</string>
+    <string name="profile_phone">Telefone</string>
+    <string name="profile_email">E-mail</string>
+    <string name="profile_address">Endereço</string>
+    <string name="profile_position">Cargo</string>
+    <string name="profile_department">Área</string>
+    <string name="profile_manager">Gestor</string>
+    <string name="profile_time_company">Tempo de empresa</string>
+    <string name="profile_skills">Competências</string>
+    <string name="profile_achievements">Conquistas</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="settings_about">Sobre o app</string>
+    <string name="settings_logout">Sair</string>
+    <string name="settings_version">Versão</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notificações</string>
+    <string name="notifications_empty">Sem notificações</string>
+    <string name="notifications_mark_all">Marcar todas como lidas</string>
+
+    <!-- General -->
+    <string name="general_loading">Carregando…</string>
+    <string name="general_error">Algo deu errado. Tente novamente.</string>
+    <string name="general_retry">Tentar novamente</string>
+    <string name="general_cancel">Cancelar</string>
+    <string name="general_confirm">Confirmar</string>
+    <string name="general_back">Voltar</string>
+    <string name="general_see_all">Ver tudo</string>
+    <string name="general_today">Hoje</string>
+    <string name="general_yesterday">Ontem</string>
+</resources>

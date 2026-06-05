@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\Fred\\\\Documents\\\\app-rh\\\\app\\\\src\\\\main\\\\res\\\\mipmap-anydpi-v26\")",
+      "PowerShell($jbrPath = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\"; $jrePath = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jre\"; if \\(Test-Path $jbrPath\\) { Write-Output \"JBR: $jbrPath\" } elseif \\(Test-Path $jrePath\\) { Write-Output \"JRE: $jrePath\" } else { Get-ChildItem \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\\" -Directory | Select-Object Name })",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH\"; cd \"C:\\\\Users\\\\Fred\\\\Documents\\\\app-rh\"; .\\\\gradlew.bat assembleDebug --no-daemon 2>&1 | Select-Object -Last 40)",
+      "PowerShell($apk = \"C:\\\\Users\\\\Fred\\\\Documents\\\\app-rh\\\\app\\\\build\\\\outputs\\\\apk\\\\debug\\\\app-debug.apk\"; if \\(Test-Path $apk\\) { $size = \\(Get-Item $apk\\).Length / 1MB; Write-Output \"APK gerado com sucesso!\"; Write-Output \"Caminho: $apk\"; Write-Output \\(\"Tamanho: {0:N1} MB\" -f $size\\) })",
+      "PowerShell($paths = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\", \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\", \"C:\\\\Users\\\\Fred\\\\AppData\\\\Local\\\\Programs\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { Write-Output \"Encontrado: $p\"; break } })",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); git --version)",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); cd \"C:\\\\Users\\\\Fred\\\\Documents\\\\app-rh\"; git init; git add .; git commit -m \"feat: initial commit — MultiRH app \\(identidade Multilaser\\)\")"
+    ]
+  }
+}
