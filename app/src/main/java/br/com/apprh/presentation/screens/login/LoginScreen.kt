@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import br.com.apprh.core.utils.CpfVisualTransformation
+import br.com.apprh.core.utils.DateVisualTransformation
 import br.com.apprh.presentation.designsystem.components.*
 import br.com.apprh.presentation.designsystem.theme.*
 
@@ -178,6 +180,7 @@ fun LoginScreen(
                         leadingIcon = Icons.Outlined.Person,
                         isError = state.cpfError != null,
                         errorMessage = state.cpfError,
+                        visualTransformation = CpfVisualTransformation(),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
                             imeAction = ImeAction.Next
@@ -195,6 +198,7 @@ fun LoginScreen(
                         leadingIcon = Icons.Outlined.Cake,
                         isError = state.birthDateError != null,
                         errorMessage = state.birthDateError,
+                        visualTransformation = DateVisualTransformation(),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
                             imeAction = ImeAction.Done

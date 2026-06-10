@@ -35,15 +35,106 @@ object MockData {
         )
     )
 
+    val testUser = User(
+        id = "usr_test",
+        cpf = "00000000000",
+        preferredName = "Mariana",
+        fullName = "Mariana Costa",
+        email = "teste_RH@grupomultilaser.com.false",
+        phone = "(35) 99000-0000",
+        photoUrl = null,
+        position = "Analista de Recursos Humanos",
+        department = "Gente & Gestão",
+        manager = "Patricia Lima",
+        admissionDate = LocalDate.of(2024, 1, 15),
+        address = Address(
+            street = "Rua das Flores",
+            number = "100",
+            complement = null,
+            neighborhood = "Centro",
+            city = "Extrema",
+            state = "MG",
+            zipCode = "37640-000"
+        ),
+        skills = listOf("Recrutamento & Seleção", "DHO", "Excel", "Power BI"),
+        certifications = listOf("Técnico em RH"),
+        achievements = listOf(
+            Achievement("ach_t1", "Onboarding Concluído", "Bem-vinda ao MultiRH!", null, LocalDate.of(2024, 1, 15))
+        )
+    )
+
+    private const val PKG = "br.com.apprh"
+    private fun res(name: String) = "android.resource://$PKG/drawable/$name"
+
     val stories = listOf(
-        Story("st_1", "Semana de Bem-Estar", "https://picsum.photos/seed/story1/400/600", "MultiRH", false, LocalDateTime.now().plusHours(20)),
-        Story("st_2", "Resultados Q3 2025", "https://picsum.photos/seed/story2/400/600", "Diretoria", false, LocalDateTime.now().plusHours(18)),
-        Story("st_3", "Novos Benefícios", "https://picsum.photos/seed/story3/400/600", "Benefícios", true, LocalDateTime.now().plusHours(15)),
-        Story("st_4", "Aniversariantes do Mês", "https://picsum.photos/seed/story4/400/600", "MultiRH", false, LocalDateTime.now().plusHours(22)),
-        Story("st_5", "Treinamento Liderança", "https://picsum.photos/seed/story5/400/600", "Gestão", true, LocalDateTime.now().plusHours(10))
+        Story("st_1", "Dinheiro & Emoções", res("story_emocoes"), "Multi Comunica", false, LocalDateTime.now().plusHours(23)),
+        Story("st_2", "Google Chat Oficial", res("story_googlechat"), "Comunicação", false, LocalDateTime.now().plusHours(22)),
+        Story("st_3", "Nova Razão Social", res("story_razaosocial"), "Gente & Gestão", false, LocalDateTime.now().plusHours(20)),
+        Story("st_4", "Vamos, Brasil!", res("story_brasil"), "Gente & Gestão", false, LocalDateTime.now().plusHours(18)),
+        Story("st_5", "T&D Junho/26", res("story_treinamento"), "T&D", false, LocalDateTime.now().plusHours(21))
     )
 
     val posts = listOf(
+        Post(
+            id = "post_ws1",
+            title = "Treinamento Google WorkSpace — 12/06 das 14h às 16h",
+            body = "Olá, Multilover! Quer aproveitar ao máximo as ferramentas do Google Workspace no seu dia a dia? O Google Workspace reúne Gmail, Drive, Agenda, Meet e Documentos para facilitar a comunicação, a colaboração e a produtividade. Participe do nosso treinamento e descubra como usar essas ferramentas de forma mais rápida, inteligente e colaborativa.\n\nAtenção: esse treinamento NÃO será gravado.\n\nData: 12/06 · Horário: 14h às 16h\nClique no link da intranet para garantir sua vaga!",
+            imageUrl = null,
+            author = PostAuthor("Multitech", "Treinamento & Desenvolvimento", null),
+            category = PostCategory.EVENT,
+            publishedAt = LocalDateTime.now().minusMinutes(30),
+            likesCount = 87,
+            commentsCount = 14,
+            isLiked = false,
+            isFavorited = false,
+            isUrgent = false,
+            tags = listOf("treinamento", "google-workspace", "multitech", "produtividade")
+        ),
+        Post(
+            id = "post_aud1",
+            title = "Save the Date — Auditoria Externa ABNT · 12/06 · 1ª Etapa",
+            body = "Auditoria Externa ABNT — Rótulo Ecológico\n\nEscopo: Desktop Multilaser UT Series; Desktop Multilaser UP Series; Notebook Multilaser UL Series; Monitor Multilaser MN Series; e Servidor Multilaser/ZTE REDES.\n\nItens a Serem Avaliados na Auditoria de 1ª Etapa: Análise de todos os requisitos que não se concentram na qualidade do produto, conforme estabelecido pela PE – 351.02 Rótulo Ecológico para Bens de Informática.\n\nDúvidas? Contate: tamires.silva / paula.oliveira",
+            imageUrl = null,
+            author = PostAuthor("Informativo Qualidade", "Qualidade", null),
+            category = PostCategory.ANNOUNCEMENT,
+            publishedAt = LocalDateTime.now().minusHours(2),
+            likesCount = 43,
+            commentsCount = 6,
+            isLiked = false,
+            isFavorited = false,
+            isUrgent = true,
+            tags = listOf("auditoria", "abnt", "qualidade", "rótulo-ecológico")
+        ),
+        Post(
+            id = "post_copa",
+            title = "Vamos, Brasil! Cronograma Copa do Mundo — Unidade Extrema",
+            body = "A Copa do Mundo chegou e o Grupo Multilaser preparou um cronograma especial para você acompanhar os jogos da Seleção Brasileira!\n\nCalendário Copa do Mundo — Grupo C:\n• 13/06 – sábado – Brasil x Marrocos – 19h (Brasília)\n• 19/06 – sexta – Brasil x Haiti – 21h30 (Brasília)\n• 24/06 – quarta – Brasil x Escócia – 19h (Brasília)\n\n2º Turno:\n• 19/06 e 24/06 — Colaboradores que optaram por assistir ao jogo: assistem na fábrica. Colaboradores que optaram por não assistir: trabalham normalmente.\n\nVamos torcer pela nossa Seleção e mostrar a força do nosso time!",
+            imageUrl = null,
+            author = PostAuthor("Gente & Gestão", "Extrema", null),
+            category = PostCategory.EVENT,
+            publishedAt = LocalDateTime.now().minusHours(3),
+            likesCount = 412,
+            commentsCount = 78,
+            isLiked = true,
+            isFavorited = false,
+            isUrgent = false,
+            tags = listOf("copa-do-mundo", "brasil", "extrema", "gente-gestão")
+        ),
+        Post(
+            id = "post_mid1",
+            title = "Multideia — Suas Ideias do 1° Ciclo Ainda Têm Muito Valor!",
+            body = "Aqui, TODAS as ideias são bem-vindas! Toda ideia pode transformar o futuro!\n\nPropostas que usam IA para reduzir custos têm prioridade e maior potencial de ganho. Inovação não tem limites — sua ideia também pode ganhar!\n\nNão conseguiu implementar? RELANCE AGORA!\n\nResgate sua ideia: Você teve uma ideia aprovada anteriormente, mas não conseguiu executá-la? Agora é a hora de recomeçar! Traga sua ideia de volta e inscreva-a no 2° Ciclo.\n\nComo participar:\n1. Acesse a plataforma Multideia\n2. Cadastre novamente a sua ideia\n3. Aproveite para atualizá-la ou melhorá-la\n4. Conecte-a com a tecnologia, se possível!\n\nPremiação: Vouchers de até R$ 500,00 + TV Multi 43\"",
+            imageUrl = null,
+            author = PostAuthor("Inovação", "Multideia", null),
+            category = PostCategory.CAMPAIGN,
+            publishedAt = LocalDateTime.now().minusHours(5),
+            likesCount = 201,
+            commentsCount = 33,
+            isLiked = false,
+            isFavorited = true,
+            isUrgent = false,
+            tags = listOf("multideia", "inovação", "ideias", "premiação")
+        ),
         Post(
             id = "post_000",
             title = "Papo com CEO & Cia — 09/06 às 15h00",
@@ -248,6 +339,7 @@ object MockData {
     )
 
     val corporateApps = listOf(
+        CorporateApp("app_cracha", "Meu Crachá", "Crachá digital com NFC — matrícula 004442", null, AppCategory.SYSTEMS, "apprh://cracha", null, true, false, true),
         CorporateApp("app_01", "Holerite", "Acesse seus contracheques e demonstrativos", null, AppCategory.PAYROLL, "apprh://payroll", null, true, false, true),
         CorporateApp("app_02", "Ponto Eletrônico", "Registro de jornada e banco de horas", null, AppCategory.TIME, "apprh://time-tracking", null, true, false, false, badgeCount = 2),
         CorporateApp("app_03", "Férias", "Solicite e acompanhe suas férias", null, AppCategory.VACATION, "apprh://vacation", null, true, false, false),
@@ -259,7 +351,8 @@ object MockData {
         CorporateApp("app_09", "SAP", "Acesse o ERP corporativo", null, AppCategory.SYSTEMS, null, "https://sap.empresa.com.br", true, false, false),
         CorporateApp("app_10", "Microsoft 365", "E-mail, Teams e Office", null, AppCategory.COMMUNICATION, null, "https://office.com", true, false, false),
         CorporateApp("app_11", "Portal BI", "Dashboards e relatórios gerenciais", null, AppCategory.SYSTEMS, null, "https://bi.empresa.com.br", false, false, false),
-        CorporateApp("app_12", "Avaliação de Desempenho", "Processo de performance anual", null, AppCategory.REQUESTS, "apprh://performance", null, false, true, false)
+        CorporateApp("app_12", "Avaliação de Desempenho", "Processo de performance anual", null, AppCategory.REQUESTS, "apprh://performance", null, false, true, false),
+        CorporateApp("app_fretado", "Fretado", "Rastreie e embarque no seu fretado", null, AppCategory.TRANSPORT, "apprh://fretado", null, true, true, false)
     )
 
     val notifications = listOf(

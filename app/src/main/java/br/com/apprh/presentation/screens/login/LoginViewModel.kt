@@ -31,19 +31,19 @@ class LoginViewModel @Inject constructor(
     init {
         if (secureStorage.getRememberAccess()) {
             secureStorage.getCpf()?.let { savedCpf ->
-                _state.update { it.copy(cpf = CpfUtils.format(savedCpf), rememberAccess = true) }
+                _state.update { it.copy(cpf = CpfUtils.clean(savedCpf), rememberAccess = true) }
             }
         }
     }
 
     fun onCpfChange(value: String) {
-        val formatted = CpfUtils.format(value)
-        _state.update { it.copy(cpf = formatted, cpfError = null, generalError = null) }
+        val digits = CpfUtils.clean(value).take(11)
+        _state.update { it.copy(cpf = digits, cpfError = null, generalError = null) }
     }
 
     fun onBirthDateChange(value: String) {
-        val formatted = DateUtils.formatBirthDate(value)
-        _state.update { it.copy(birthDate = formatted, birthDateError = null, generalError = null) }
+        val digits = value.filter { it.isDigit() }.take(8)
+        _state.update { it.copy(birthDate = digits, birthDateError = null, generalError = null) }
     }
 
     fun onRememberChange(value: Boolean) {

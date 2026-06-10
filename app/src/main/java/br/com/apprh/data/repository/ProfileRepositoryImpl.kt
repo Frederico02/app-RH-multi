@@ -3,6 +3,7 @@ package br.com.apprh.data.repository
 import br.com.apprh.BuildConfig
 import br.com.apprh.core.mock.MockData
 import br.com.apprh.core.network.NetworkResult
+import br.com.apprh.core.security.SecureStorage
 import br.com.apprh.data.local.dao.UserDao
 import br.com.apprh.data.local.entities.UserEntity
 import br.com.apprh.data.remote.api.ProfileApi
@@ -24,7 +25,8 @@ import javax.inject.Singleton
 @Singleton
 class ProfileRepositoryImpl @Inject constructor(
     private val profileApi: ProfileApi,
-    private val userDao: UserDao
+    private val userDao: UserDao,
+    private val secureStorage: SecureStorage
 ) : ProfileRepository {
 
     override fun getProfile(): Flow<User?> =
@@ -85,7 +87,7 @@ class ProfileRepositoryImpl @Inject constructor(
 
     private suspend fun mockRefreshProfile(): NetworkResult<User> {
         delay(600)
-        val user = MockData.user
+        val user = if (secureStorage.getUserId() == "usr_test") MockData.testUser else MockData.user
         val entity = UserEntity(
             id = user.id, cpf = user.cpf, preferredName = user.preferredName,
             fullName = user.fullName, email = user.email, phone = user.phone,

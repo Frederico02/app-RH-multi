@@ -18,12 +18,16 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
+import br.com.apprh.domain.model.CorporateApp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import br.com.apprh.presentation.screens.apps.AppsScreen
+import br.com.apprh.presentation.screens.cracha.CrachaScreen
+import br.com.apprh.presentation.screens.fretado.FretadoScreen
 import br.com.apprh.presentation.screens.home.HomeScreen
 import br.com.apprh.presentation.screens.home.NewsDetailScreen
 import br.com.apprh.presentation.screens.jobs.JobDetailScreen
@@ -51,12 +55,53 @@ private val bottomNavItems = listOf(
 
 private val bottomNavRoutes = bottomNavItems.map { it.screen.route }.toSet()
 
+private val comingSoonMessages = mapOf(
+    "app_01" to "Esse holerite ainda esta fechando o mes... Aguarda um pouquinho!",
+    "app_02" to "O ponto eletronico esta marcando presenca nos bastidores. Ja chega!",
+    "app_03" to "Esse modulo esta de ferias temporariamente. Ironico, ne? Volta logo!",
+    "app_04" to "Seus beneficios estao sendo embalados com todo cuidado. Em breve!",
+    "app_05" to "Nossa fila de chamados esta sendo configurada. Abre um ticket de paciencia por enquanto!",
+    "app_06" to "Os documentos estao sendo organizados na pasta certa. Ja chegam!",
+    "app_07" to "O professor ainda esta preparando as aulas. Em breve no ar!",
+    "app_08" to "As aprovacoes estao pendentes de... aprovacao interna. Haha, ja vem!",
+    "app_09" to "O SAP esta carregando. Como sempre. Brincadeira — ja ja fica disponivel!",
+    "app_10" to "O Microsoft 365 esta atualizando (de novo). Em breve integrado aqui!",
+    "app_11" to "Os graficos do BI estao sendo plotados. Em breve com dados ao vivo!",
+    "app_12" to "A avaliacao de desempenho esta sendo... avaliada. Em breve disponivel!"
+)
+
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val showBottomBar = currentRoute in bottomNavRoutes
+    var comingSoonApp by remember { mutableStateOf<CorporateApp?>(null) }
+
+    comingSoonApp?.let { app ->
+        AlertDialog(
+            onDismissRequest = { comingSoonApp = null },
+            title = {
+                Text(
+                    text = "Em breve!",
+                    style = MaterialTheme.typography.titleLarge
+                )
+            },
+            text = {
+                Text(
+                    text = comingSoonMessages[app.id]
+                        ?: "Esse app esta chegando! Nossa equipe esta trabalhando para disponibiliza-lo. Fique de olho!",
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Start
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { comingSoonApp = null }) {
+                    Text("Entendido!")
+                }
+            }
+        )
+    }
 
     Scaffold(
         bottomBar = {
@@ -151,7 +196,23 @@ fun AppNavigation() {
             }
 
             composable(Screen.Apps.route) {
-                AppsScreen()
+                AppsScreen(
+                    onAppClick = { app ->
+                        when (app.id) {
+                            "app_fretado" -> navController.navigate(Screen.Fretado.route)
+                            "app_cracha" -> navController.navigate(Screen.Cracha.route)
+                            else -> comingSoonApp = app
+                        }
+                    }
+                )
+            }
+
+            composable(Screen.Fretado.route) {
+                FretadoScreen(onNavigateBack = { navController.popBackStack() })
+            }
+
+            composable(Screen.Cracha.route) {
+                CrachaScreen(onNavigateBack = { navController.popBackStack() })
             }
 
             composable(Screen.Jobs.route) {

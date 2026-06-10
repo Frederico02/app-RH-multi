@@ -24,5 +24,6 @@ enum class AppCategory(val label: String) {
     TRAINING("Treinamentos"),
     APPROVALS("Aprovações"),
     SYSTEMS("Sistemas"),
-    COMMUNICATION("Comunicação")
+    COMMUNICATION("Comunicação"),
+    TRANSPORT("Transporte")
 }

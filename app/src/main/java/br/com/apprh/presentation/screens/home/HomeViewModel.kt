@@ -17,6 +17,7 @@ import javax.inject.Inject
 data class HomeUiState(
     val posts: List<Post> = emptyList(),
     val stories: List<Story> = emptyList(),
+    val selectedStory: Story? = null,
     val isLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val error: String? = null
@@ -59,6 +60,13 @@ class HomeViewModel @Inject constructor(
             _state.update { it.copy(isRefreshing = false, isLoading = false) }
         }
     }
+
+    fun onStoryClick(storyId: String) {
+        val story = _state.value.stories.find { it.id == storyId } ?: return
+        _state.update { it.copy(selectedStory = story) }
+    }
+
+    fun onDismissStory() = _state.update { it.copy(selectedStory = null) }
 
     fun onLikePost(postId: String, isLiked: Boolean) {
         viewModelScope.launch {

@@ -70,12 +70,14 @@ class AuthRepositoryImpl @Inject constructor(
 
     private suspend fun mockLogin(cpf: String, birthDate: String): NetworkResult<AuthToken> {
         delay(1500)
-        val validCredentials = setOf(
-            "12345678901" to "1990-05-15",
-            "02044213656" to "2000-09-02"
+        val credentialToUserId = mapOf(
+            ("12345678901" to "1990-05-15") to "usr_001",
+            ("02044213656" to "2000-09-02") to "usr_001",
+            ("00000000000" to "1111-11-11") to "usr_test"
         )
-        return if (validCredentials.contains(cpf to birthDate)) {
-            val token = AuthToken("mock_access_token", "mock_refresh_token", 3600, "usr_001")
+        val userId = credentialToUserId[cpf to birthDate]
+        return if (userId != null) {
+            val token = AuthToken("mock_access_token_$userId", "mock_refresh_token", 3600, userId)
             secureStorage.saveAccessToken(token.accessToken)
             secureStorage.saveUserId(token.userId)
             NetworkResult.Success(token)

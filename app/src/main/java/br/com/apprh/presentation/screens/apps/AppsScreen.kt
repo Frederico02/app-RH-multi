@@ -13,12 +13,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.apprh.domain.model.AppCategory
+import br.com.apprh.domain.model.CorporateApp
 import br.com.apprh.presentation.designsystem.components.AppCard
 import br.com.apprh.presentation.designsystem.theme.ShapeCardSmall
 import br.com.apprh.presentation.designsystem.theme.ShapeChip
 
 @Composable
 fun AppsScreen(
+    onAppClick: (CorporateApp) -> Unit = {},
     viewModel: AppsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -96,7 +98,7 @@ fun AppsScreen(
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(state.filteredApps, key = { it.id }) { app ->
-                    AppCard(app = app, onClick = {})
+                    AppCard(app = app, onClick = { onAppClick(app) })
                 }
 
                 if (state.filteredApps.isEmpty()) {
