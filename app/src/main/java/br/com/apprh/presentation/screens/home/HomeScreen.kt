@@ -48,7 +48,11 @@ fun HomeScreen(
     val listState = rememberLazyListState()
 
     state.selectedStory?.let { story ->
-        StoryViewerDialog(story = story, onDismiss = { viewModel.onDismissStory() })
+        StoryViewerDialog(
+            story = story,
+            onNext = { viewModel.onNextStory() },
+            onDismiss = { viewModel.onDismissStory() }
+        )
     }
 
     PullToRefreshBox(
@@ -169,30 +173,31 @@ fun HomeScreen(
 }
 
 @Composable
-private fun StoryViewerDialog(story: Story, onDismiss: () -> Unit) {
+private fun StoryViewerDialog(story: Story, onNext: () -> Unit, onDismiss: () -> Unit) {
     val durationMs = 6000
     val progress = remember { Animatable(0f) }
 
     LaunchedEffect(story.id) {
+        progress.snapTo(0f)
         progress.animateTo(
             targetValue = 1f,
             animationSpec = tween(durationMillis = durationMs, easing = LinearEasing)
         )
-        onDismiss()
+        onNext()
     }
 
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
-            dismissOnClickOutside = true
+            dismissOnClickOutside = false
         )
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black)
-                .clickable(onClick = onDismiss)
+                .clickable(onClick = onNext)
         ) {
             AsyncImage(
                 model = story.imageUrl,

@@ -2,31 +2,25 @@ package br.com.apprh.presentation.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// === MULTILASER BRAND BLUE ===
-val MultiBlue900 = Color(0xFF002B80)
-val MultiBlue800 = Color(0xFF003DA6)
-val MultiBlue700 = Color(0xFF0047BF)
-val MultiBlue600 = Color(0xFF0050D3)
-val MultiBlue500 = Color(0xFF0052CC)  // Primary brand color
-val MultiBlue400 = Color(0xFF1A66D9)
-val MultiBlue300 = Color(0xFF3D80E5)
-val MultiBlue200 = Color(0xFF80AEED)
-val MultiBlue100 = Color(0xFFCCDEF8)
-val MultiBlue50  = Color(0xFFE6EFFE)
+// === MULTILASER BLUE — cor primária da marca (logo Multi) ===
+val MultiBlue900 = Color(0xFF0A1A52)
+val MultiBlue800 = Color(0xFF0F2880)
+val MultiBlue700 = Color(0xFF1A3FAD)
+val MultiBlue600 = Color(0xFF2752D4)
+val MultiBlue500 = Color(0xFF3B6EF5)  // Azul primário do logo Multi
+val MultiBlue400 = Color(0xFF5E88FF)
+val MultiBlue300 = Color(0xFF84A8FF)
+val MultiBlue200 = Color(0xFFB3CAFF)
+val MultiBlue100 = Color(0xFFDDE8FF)
+val MultiBlue50  = Color(0xFFEEF3FF)
 
-// === ROXO — Gente & Gestão / Comunicados (Multilaser brand) ===
+// === ROXO — Gente & Gestão / comunicados internos ===
 val MultiPurple700 = Color(0xFF3B0764)
 val MultiPurple600 = Color(0xFF4C1D95)
-val MultiPurple500 = Color(0xFF5B21B6)  // Cor Gente & Gestão
+val MultiPurple500 = Color(0xFF5B21B6)
 val MultiPurple400 = Color(0xFF7C3AED)
 val MultiPurple300 = Color(0xFFA78BFA)
 val MultiPurple100 = Color(0xFFEDE9FE)
-
-// === ACCENT — azul vivo (highlights) ===
-val RhNeon500 = Color(0xFF1A8FFF)
-val RhNeon400 = Color(0xFF4DABFF)
-val RhNeon300 = Color(0xFF80C4FF)
-val RhNeon200 = Color(0xFFB3DAFF)
 
 // === NEUTRAL ===
 val RhGray950 = Color(0xFF030712)
@@ -53,27 +47,27 @@ val RhInfo500    = Color(0xFF0EA5E9)
 val RhInfo100    = Color(0xFFE0F2FE)
 
 // === GLASSMORPHISM ===
-val GlassDark    = Color(0x1AFFFFFF)
-val GlassLight   = Color(0x33FFFFFF)
-val GlassBorder  = Color(0x26FFFFFF)
-val GlassNavy    = Color(0x1A0052CC)
+val GlassDark   = Color(0x1AFFFFFF)
+val GlassLight  = Color(0x33FFFFFF)
+val GlassBorder = Color(0x26FFFFFF)
+val GlassNavy   = Color(0x1A3B6EF5)
 
 // === GRADIENT STOPS ===
 val GradientStart = MultiBlue700
 val GradientMid   = MultiBlue500
-val GradientEnd   = RhNeon500
+val GradientEnd   = MultiBlue400
 
 // === DARK THEME ===
-val DarkBackground      = Color(0xFF001A52)
-val DarkSurface         = Color(0xFF002266)
-val DarkSurfaceVariant  = Color(0xFF002B80)
+val DarkBackground      = Color(0xFF050E24)
+val DarkSurface         = Color(0xFF0A1A3A)
+val DarkSurfaceVariant  = Color(0xFF0F2255)
 val DarkOnBackground    = RhWhite
 val DarkOnSurface       = RhGray100
-val DarkPrimary         = MultiBlue300
+val DarkPrimary         = MultiBlue400
 val DarkOnPrimary       = RhWhite
-val DarkSecondary       = RhNeon400
-val DarkOnSecondary     = Color(0xFF001A52)
-val DarkOutline         = Color(0xFF2255AA)
+val DarkSecondary       = MultiPurple400
+val DarkOnSecondary     = RhWhite
+val DarkOutline         = Color(0xFF1E3A7A)
 
 // === LIGHT THEME ===
 val LightBackground     = RhGray50
@@ -83,11 +77,13 @@ val LightOnBackground   = RhGray900
 val LightOnSurface      = RhGray800
 val LightPrimary        = MultiBlue500
 val LightOnPrimary      = RhWhite
-val LightSecondary      = RhNeon500
+val LightSecondary      = MultiPurple500
 val LightOnSecondary    = RhWhite
 val LightOutline        = RhGray300
 
-// === BACKWARDS COMPAT ALIASES ===
+// === ALIASES ===
+val RhNeon500 = MultiBlue400
+val RhNeon400 = MultiBlue300
 val RhNavy900 = DarkBackground
 val RhNavy800 = DarkSurface
 val RhNavy700 = DarkSurfaceVariant

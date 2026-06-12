@@ -73,7 +73,8 @@ class AuthRepositoryImpl @Inject constructor(
         val credentialToUserId = mapOf(
             ("12345678901" to "1990-05-15") to "usr_001",
             ("02044213656" to "2000-09-02") to "usr_001",
-            ("00000000000" to "1111-11-11") to "usr_test"
+            ("00000000000" to "1111-11-11") to "usr_test",
+            ("29154851866" to "1982-03-22") to "usr_002"
         )
         val userId = credentialToUserId[cpf to birthDate]
         return if (userId != null) {

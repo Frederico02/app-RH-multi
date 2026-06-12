@@ -26,8 +26,9 @@ data class CrachaUiState(
 )
 
 private val matriculaByUserId = mapOf(
-    "usr_001" to "004442",
-    "usr_test" to "000000"
+    "usr_001"  to "004442",
+    "usr_test" to "000000",
+    "usr_002"  to "016360"
 )
 
 @HiltViewModel

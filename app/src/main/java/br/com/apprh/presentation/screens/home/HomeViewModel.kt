@@ -66,6 +66,13 @@ class HomeViewModel @Inject constructor(
         _state.update { it.copy(selectedStory = story) }
     }
 
+    fun onNextStory() {
+        val current = _state.value.selectedStory ?: return
+        val stories = _state.value.stories
+        val nextIndex = stories.indexOfFirst { it.id == current.id } + 1
+        _state.update { it.copy(selectedStory = stories.getOrNull(nextIndex)) }
+    }
+
     fun onDismissStory() = _state.update { it.copy(selectedStory = null) }
 
     fun onLikePost(postId: String, isLiked: Boolean) {

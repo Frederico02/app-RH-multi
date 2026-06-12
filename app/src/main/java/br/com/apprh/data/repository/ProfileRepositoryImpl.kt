@@ -87,7 +87,11 @@ class ProfileRepositoryImpl @Inject constructor(
 
     private suspend fun mockRefreshProfile(): NetworkResult<User> {
         delay(600)
-        val user = if (secureStorage.getUserId() == "usr_test") MockData.testUser else MockData.user
+        val user = when (secureStorage.getUserId()) {
+            "usr_test" -> MockData.testUser
+            "usr_002"  -> MockData.danielUser
+            else       -> MockData.user
+        }
         val entity = UserEntity(
             id = user.id, cpf = user.cpf, preferredName = user.preferredName,
             fullName = user.fullName, email = user.email, phone = user.phone,

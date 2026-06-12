@@ -35,6 +35,35 @@ object MockData {
         )
     )
 
+    val danielUser = User(
+        id = "usr_002",
+        cpf = "29154851866",
+        preferredName = "Daniel",
+        fullName = "Daniel Barbosa",
+        email = "daniel.barbosa@grupomultilaser.com.br",
+        phone = "(11) 98765-4321",
+        photoUrl = null,
+        position = "Gerente de Digital",
+        department = "Tecnologia da Informação",
+        manager = "Alexandre Pachini",
+        admissionDate = LocalDate.of(2018, 6, 10),
+        address = Address(
+            street = "Rua das Acácias",
+            number = "350",
+            complement = "Apto 12",
+            neighborhood = "Jardim Europa",
+            city = "São Paulo",
+            state = "SP",
+            zipCode = "01412-000"
+        ),
+        skills = listOf("Gestão de Pessoas", "Recrutamento & Seleção", "DHO", "Legislação Trabalhista"),
+        certifications = listOf("MBA em Gestão de RH", "SHRM-CP"),
+        achievements = listOf(
+            Achievement("ach_d1", "Colaborador Destaque", "Reconhecido pela equipe de G&G", null, LocalDate.of(2023, 6, 1)),
+            Achievement("ach_d2", "6 Anos de Empresa", "Parabéns pela trajetória!", null, LocalDate.of(2024, 6, 10))
+        )
+    )
+
     val testUser = User(
         id = "usr_test",
         cpf = "00000000000",
